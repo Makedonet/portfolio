@@ -33,7 +33,7 @@ const qr = (
 
 // Текста на ленте — с запасом на её длину, не больше: лишний мелкий текст
 // только мешает поисковикам и скринридерам (лента скрыта, но всё же).
-const strapText = "Максим • сайты под ключ • ".repeat(2);
+const strapText = "Максим Медведев • сайты под ключ • ".repeat(2);
 // Ширина портрета на визитке в CSS-пикселях — по ней браузер выбирает размер фото.
 const portraitSizes = "(min-width: 1280px) 340px, (min-width: 1024px) 320px, (min-width: 640px) 300px, 276px";
 const photoSizes = "(min-width: 1280px) 308px, (min-width: 1024px) 290px, 260px";
@@ -120,7 +120,7 @@ const photoImage = await variants(mountains, [320, 480, 640]);
           <span class="badge-slot" aria-hidden="true"></span>
           <span class="badge-logo"><Logo class="h-full w-auto" /></span>
           <span class="badge-holo" aria-hidden="true"></span>
-          <div class="badge-portrait" role="img" aria-label="Фото: Максим" data-portrait>
+          <div class="badge-portrait" role="img" aria-label="Фото: Максим Медведев" data-portrait>
             <img src={halftone} alt="" width="360" height="371" class="portrait-dots" loading="eager" decoding="async" data-portrait-dots />
             <canvas class="portrait-canvas" aria-hidden="true" data-portrait-canvas></canvas>
             <picture>
@@ -143,7 +143,7 @@ const photoImage = await variants(mountains, [320, 480, 640]);
           </div>
           <span class="badge-tip" aria-hidden="true" data-badge-tip></span>
           <div class="badge-band" data-badge-band>
-            <p class="badge-name">Максим</p>
+            <p class="badge-name">Максим Медведев</p>
             <p class="badge-role">разработка сайтов под&nbsp;ключ</p>
             <svg class="badge-code" viewBox="0 0 46 22" aria-hidden="true" focusable="false">
               <path
@@ -166,7 +166,7 @@ const photoImage = await variants(mountains, [320, 480, 640]);
                 sizes={photoSizes}
                 width={mountains.width}
                 height={mountains.height}
-                alt="Максим в горах"
+                alt="Максим Медведев в горах"
                 decoding="async"
                 data-badge-deferred
               />
@@ -465,13 +465,15 @@ const photoImage = await variants(mountains, [320, 480, 640]);
     right: 0;
     bottom: 0;
     height: 6em;
-    padding: 1.05em 1.25em 0;
+    padding: 1.3em 1.25em 0;
     background: var(--color-ink);
     color: var(--color-paper);
   }
   .badge-name {
     font-family: var(--font-display);
-    font-size: 3em;
+    /* Имя с фамилией - в одну строку до штрихкода: в 3em оно в него упиралось. */
+    font-size: 2.5em;
+    white-space: nowrap;
     font-weight: 800;
     line-height: 0.9;
   }

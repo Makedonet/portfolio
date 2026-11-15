@@ -1,7 +1,7 @@
 {
   "name": "maksim-sites",
   "version": "1.0.0",
-  "description": "Сайт-визитка: Максим, разработка сайтов под ключ",
+  "description": "Сайт-визитка: Максим Медведев, разработка сайтов под ключ",
   "type": "module",
   "private": true,
   "scripts": {

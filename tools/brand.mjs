@@ -53,13 +53,13 @@ p{margin-top:22px;font-size:28px;line-height:1.35;color:#5c5b55;max-width:540px}
 .card .logo svg{height:100%}
 .card .portrait{position:absolute;left:0;right:0;bottom:83px;aspect-ratio:360/371}
 .card .portrait img{width:100%;height:100%;display:block}
-.card .band{position:absolute;left:0;right:0;bottom:0;height:96px;background:#111110;color:#f3f2ec;padding:17px 20px 0}
-.card .name{font-family:SofiaCond,sans-serif;font-size:48px;font-weight:800;line-height:.9}
+.card .band{position:absolute;left:0;right:0;bottom:0;height:96px;background:#111110;color:#f3f2ec;padding:21px 20px 0}
+.card .name{font-family:SofiaCond,sans-serif;font-size:40px;white-space:nowrap;font-weight:800;line-height:.9}
 .card .role{margin-top:10px;font-size:13px;color:#a3a29b}
 .clip{position:absolute;left:921px;top:70px;width:44px;height:52px;border-radius:9px;background:linear-gradient(90deg,#8d8c86,#f4f3ee 45%,#c9c8c1 60%,#7c7b75);transform:rotate(5deg) translateX(-9px);box-shadow:0 2px 3px rgba(17,17,16,.35)}
 </style></head><body>
 <div class="left">
-  <div class="brand">${key("#111110")} Максим</div>
+  <div class="brand">${key("#111110")} Максим Медведев</div>
   <h1>Сайты<br><span class="mk">под&nbsp;ключ</span></h1>
   <p>Дизайн, разработка, заявки, аналитика, хостинг и&nbsp;поддержка</p>
 </div>
@@ -69,7 +69,7 @@ p{margin-top:22px;font-size:28px;line-height:1.35;color:#5c5b55;max-width:540px}
   <div class="dots"></div><div class="slot"></div>
   <div class="logo">${key("#111110").replace('fill="#ffd43b"', 'fill="#111110"').replace('stroke="#111110"', 'stroke="#ffd43b"')}</div>
   <div class="portrait"><img src="${file("src/assets/avatar/halftone.svg")}"></div>
-  <div class="band"><div class="name">Максим</div><div class="role">разработка сайтов под ключ</div></div>
+  <div class="band"><div class="name">Максим Медведев</div><div class="role">разработка сайтов под ключ</div></div>
 </div>
 <div class="clip"></div>
 </body></html>`;

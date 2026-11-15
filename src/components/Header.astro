@@ -18,7 +18,8 @@ const link = (href: string) => (home || href === "#contact" || href.startsWith("
       <Logo class="h-7 w-auto lg:h-8" />
       <span class="leading-tight">
         <span class="block text-[1.0625rem] font-semibold tracking-tight">{site.name}</span>
-        <span class="block text-xs text-muted">сайты под ключ</span>
+        {/* Уже 26rem имя с фамилией встаёт в две строки, третья строка в шапку не помещается. */}
+        <span class="hidden text-xs text-muted min-[26rem]:block">сайты под ключ</span>
         <span class="sr-only">{home ? "- в начало страницы" : "- на главную"}</span>
       </span>
     </a>
