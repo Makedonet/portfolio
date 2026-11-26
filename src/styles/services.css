@@ -283,7 +283,8 @@
     stroke: var(--color-ink);
     stroke-linecap: round;
     stroke-dasharray: 100;
-    stroke-dashoffset: 0;
+    /* 96 из 100 — mc-project.ru на компьютере, как SPEED в scripts/services.ts. */
+    stroke-dashoffset: 4;
   }
   .sc-gauge-number {
     font-size: 10.5em;

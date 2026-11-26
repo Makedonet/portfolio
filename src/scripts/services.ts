@@ -8,6 +8,10 @@ import { gsap } from "gsap";
 
 const all = (root: ParentNode, selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
 
+/** Скорость mc-project.ru на компьютере по PageSpeed (works.ts); то же число —
+ *  в разметке ServiceScene.astro и в stroke-dashoffset в styles/services.css. */
+const SPEED = 96;
+
 const type = (root: ParentNode) => {
   const els = all(root, ".sc-type");
   gsap.set(els, { clipPath: "inset(-10% 100% -10% 0%)" });
@@ -61,8 +65,8 @@ const scenes: Record<string, (root: HTMLElement) => gsap.core.Timeline> = {
     number.textContent = "0";
     return gsap
       .timeline()
-      .to(ring, { strokeDashoffset: 0, duration: 1, ease: "power2.out" }, 0)
-      .to(value, { n: 100, duration: 1, ease: "power2.out", onUpdate: () => (number.textContent = String(Math.round(value.n))) }, 0);
+      .to(ring, { strokeDashoffset: 100 - SPEED, duration: 1, ease: "power2.out" }, 0)
+      .to(value, { n: SPEED, duration: 1, ease: "power2.out", onUpdate: () => (number.textContent = String(Math.round(value.n))) }, 0);
   },
 
   // Заявку заполняют и отправляют, она приходит сообщением.
@@ -186,7 +190,7 @@ function resetDesign(root: HTMLElement) {
     device.dataset.w = "s";
   });
   all(root, ".sc-sizes span").forEach((size, i, sizes) => size.classList.toggle("is-on", i === sizes.length - 1));
-  all(root, ".sc-gauge-number").forEach((number) => (number.textContent = "100"));
+  all(root, ".sc-gauge-number").forEach((number) => (number.textContent = String(SPEED)));
 }
 
 export function initServices(): () => void {

@@ -81,6 +81,10 @@ async function stitch(page, file, { width, height, vh, dpr, settle }) {
       return Math.round(window.scrollY);
     }, y);
     if (y > 0 && parts.length === 1) {
+      // Шапку ищем после паузы: на части сайтов (mc-project) она становится
+      // плавающей по событию прокрутки, а оно приходит уже после scrollTo.
+      // Без паузы шапка не находилась и повторялась на каждом экране склейки.
+      await page.waitForTimeout(settle);
       await page.evaluate(() => {
         const vw = document.documentElement.clientWidth;
         for (const el of document.querySelectorAll("body *")) {
