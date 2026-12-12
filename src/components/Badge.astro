@@ -250,8 +250,18 @@ const photoImage = await variants(mountains, [320, 480, 640]);
     }
   }
 
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .badge-stage {
+      --rest: clamp(86px, 14svh, 132px);
+      font-size: clamp(10.5px, 1.85svh, 15px);
+    }
+  }
+
   .badge-strap {
     position: absolute;
+    /* Светлая диагональная подложка первого экрана находится на слое 3. */
+    z-index: 4;
+    pointer-events: none;
     inset: 0;
     width: 100%;
     height: 100%;
@@ -259,7 +269,7 @@ const photoImage = await variants(mountains, [320, 480, 640]);
   }
   .strap {
     fill: none;
-    stroke: var(--color-ink);
+    stroke: #2b2a25;
     stroke-width: max(1.55em, 22px);
     stroke-linejoin: round;
   }
@@ -297,7 +307,7 @@ const photoImage = await variants(mountains, [320, 480, 640]);
     margin-left: -10.625em;
     transform-origin: 50% -0.9em;
     pointer-events: auto;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     /* Выше текста первого экрана (у него z-index 3): визитку, заброшенную на
        заголовок, должно быть видно и можно схватить снова. */
     z-index: 5;
@@ -408,6 +418,11 @@ const photoImage = await variants(mountains, [320, 480, 640]);
     right: 0;
     bottom: 5.2em;
     aspect-ratio: 360 / 370.5;
+  }
+  /* A scratch can move vertically; only the ready portrait owns the gesture. */
+  .badge-portrait[data-scratch-ready] {
+    touch-action: none;
+    touch-action: pinch-zoom;
   }
   .portrait-dots,
   .portrait-canvas,

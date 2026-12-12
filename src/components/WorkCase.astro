@@ -137,7 +137,7 @@ const lone = plain.length % 2 === 1 ? plain.at(-1) : undefined;
       class="group mt-8 inline-flex min-h-11 flex-wrap items-center gap-x-2 font-semibold"
       data-fade
     >
-      <span class="link-line">{work.status.tone === "concept" ? "Открыть концепт" : "Открыть сайт"}</span>
+      <span class="link-line">{work.siteAction ?? (work.status.tone === "concept" ? "Открыть концепт" : "Открыть сайт")}</span>
       <span class="text-sm font-normal break-all text-muted">{work.urlLabel}</span>
       <Icon name="arrow-up-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
       <span class="sr-only">(откроется в новой вкладке)</span>

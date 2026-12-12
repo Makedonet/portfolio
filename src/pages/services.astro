@@ -6,6 +6,7 @@ import Header from "../components/Header.astro";
 import Services from "../components/Services.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
+import { engineering } from "../data/engineering";
 import { site } from "../data/site";
 ---
 
@@ -13,10 +14,26 @@ import { site } from "../data/site";
   title={`Что входит в работу под ключ | ${site.title}`}
   description="Структура и тексты, дизайн, разработка, заявки, аналитика и SEO, запуск, поддержка, редизайн и анимация: всё, что нужно сайту, делает один человек."
 >
+  <div id="top" aria-hidden="true"></div>
   <Header />
   <main id="main" tabindex="-1" class="outline-none">
+    <aside class="container-page" aria-label="Отраслевое решение">
+      <a class="eng-service-crosslink" href={engineering.path}>
+        <span><small>Отраслевое решение</small><strong>Сайты для строительных и инженерных компаний</strong></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </aside>
     <Services />
     <Contact />
   </main>
   <Footer />
 </Layout>
+
+<style is:inline>
+.eng-service-crosslink{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;margin:.45rem 0;border-bottom:1px solid #dedcd3;color:#111110}
+.eng-service-crosslink small,.eng-service-crosslink strong{display:block}
+.eng-service-crosslink small{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:#5c5b55}
+.eng-service-crosslink strong{font-size:clamp(1rem,2vw,1.23rem);margin-top:.15rem}
+.eng-service-crosslink>span:last-child{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background:#ffd43b;color:#111110}
+.eng-service-crosslink:hover strong{text-decoration:underline;text-underline-offset:.2em}
+</style>

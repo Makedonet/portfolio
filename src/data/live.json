@@ -1,55 +1,54 @@
 {
   "ti-desktop": {
-    "url": "ti-redesign-iota.vercel.app",
+    "url": "technology-inektirovanie.ru",
     "device": "desktop",
     "width": 1440,
-    "height": 14054,
-    "header": 0,
+    "height": 5818,
+    "header": 129,
     "strip": 0,
     "stops": [
-      1014,
-      1854,
-      2694,
-      3534,
-      4374,
-      5214,
-      6054,
-      6886,
-      7458,
-      8045,
-      8631,
-      9612,
-      10498,
-      11383,
-      12269,
-      13154
+      771,
+      1365,
+      1959,
+      2543,
+      3254,
+      3822,
+      4389,
+      4918
     ],
     "rawStops": [
-      1014,
-      6054,
-      6886,
-      7458,
-      8631,
-      9612
+      771,
+      1959,
+      2543,
+      3254,
+      4389
     ]
   },
   "ti-mobile": {
-    "url": "ti-redesign-iota.vercel.app",
+    "url": "technology-inektirovanie.ru",
     "device": "mobile",
     "width": 390,
-    "height": 5200,
-    "header": 0,
+    "height": 7461,
+    "header": 64,
     "strip": 0,
     "stops": [
-      620,
-      1240,
-      2019,
-      2798,
-      3577,
-      4356
+      975,
+      1642,
+      2498,
+      3313,
+      4127,
+      4927,
+      5727,
+      6253,
+      6617
     ],
     "rawStops": [
-      1240
+      975,
+      1642,
+      2498,
+      4127,
+      5727,
+      6253
     ]
   },
   "omega-desktop": {

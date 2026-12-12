@@ -297,21 +297,6 @@ function progress() {
   gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 }
 
-/** Контакты: тёмный блок раскрывается из скруглённой карточки во всю ширину. */
-function contactReveal() {
-  const el = document.querySelector<HTMLElement>("#contact");
-  if (!el) return;
-  gsap.fromTo(
-    el,
-    { clipPath: "inset(7% 4% 0% 4% round 2.5rem)" },
-    {
-      clipPath: "inset(0% 0% 0% 0% round 0rem)",
-      ease: "none",
-      scrollTrigger: { trigger: el, start: "top bottom", end: "top 25%", scrub: true },
-    },
-  );
-}
-
 function header() {
   const el = document.querySelector<HTMLElement>("[data-header]");
   if (!el) return;
@@ -491,7 +476,6 @@ export function init() {
           () => stops.push(checkmarks(onScreen)),
           ...headings(onScreen),
           ...cases(onScreen),
-          contactReveal,
           () => {
             stops.push(initLiveWindows(fine));
             stops.push(initClips(true));

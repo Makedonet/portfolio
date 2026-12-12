@@ -14,7 +14,7 @@ interface Props {
 const { title = site.title, description = site.description, noindex = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL("/og.jpg", Astro.site).href;
+const ogImage = new URL("/og.jpg?v=bear-1", Astro.site).href;
 const home = new URL("/", Astro.site).href;
 // Фото для микроразметки: поисковику — лицо, а не картинку для соцсетей.
 const photo = await getImage({ src: head, width: 320, format: "webp" });
@@ -56,6 +56,8 @@ const structuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" type="text/markdown" href={new URL(`${Astro.url.pathname.replace(/\/?$/, "/")}index.html.md`, Astro.site).href} />}
+    {!noindex && <link rel="describedby" type="text/plain" href={new URL("/llms.txt", Astro.site).href} />}
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f3f2ec" />
     {/* Иначе Safari сам превращает в ссылки числа, похожие на телефон. */}
@@ -73,9 +75,9 @@ const structuredData = {
     <meta property="og:image:alt" content={site.title} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=bear-face-1" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg?v=bear-face-1" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bear-face-1" sizes="180x180" />
 
     {/* Оба шрифта стоят на первом экране и весят мало — грузим заранее: иначе
         заголовок перерисуется, когда шрифт приедет. */}

@@ -92,7 +92,7 @@ const phone = work.screens.mobile;
         <Icon name="arrow-right" class="size-4" />
       </a>
       <a href={work.url} target="_blank" rel="noopener noreferrer" class="group inline-flex min-h-11 items-center gap-2 text-muted hover:text-ink">
-        <span class="link-line text-[0.9375rem]">{work.urlLabel}</span>
+        <span class="link-line text-[0.9375rem]">{work.siteAction ?? work.urlLabel}</span>
         <Icon name="arrow-up-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
         <span class="sr-only">(откроется в новой вкладке)</span>
       </a>

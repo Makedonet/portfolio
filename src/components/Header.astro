@@ -14,14 +14,8 @@ const link = (href: string) => (home || href === "#contact" || href.startsWith("
   {/* Сколько страницы прочитано — жёлтая полоса по нижнему краю (motion.ts). */}
   <span class="pointer-events-none absolute inset-x-0 -bottom-px h-[3px] origin-left scale-x-0 bg-accent" aria-hidden="true" data-progress></span>
   <div class="container-page flex h-16 items-center gap-3 sm:gap-4 lg:h-[4.5rem]">
-    <a href={home ? "#top" : "/"} class="group -m-1 flex items-center gap-3 rounded-lg p-1">
-      <Logo class="h-7 w-auto lg:h-8" />
-      <span class="leading-tight">
-        <span class="block text-[1.0625rem] font-semibold tracking-tight">{site.name}</span>
-        {/* Уже 26rem имя с фамилией встаёт в две строки, третья строка в шапку не помещается. */}
-        <span class="hidden text-xs text-muted min-[26rem]:block">сайты под ключ</span>
-        <span class="sr-only">{home ? "- в начало страницы" : "- на главную"}</span>
-      </span>
+    <a href={home ? "#top" : "/"} class="group -m-1 flex items-center gap-3 rounded-lg p-1" aria-label={`${site.name}, сайты под ключ — ${home ? "в начало страницы" : "на главную"}`}>
+      <Logo variant="seal" />
     </a>
 
     <nav aria-label="Разделы страницы" class="ml-auto hidden lg:block">
@@ -39,6 +33,20 @@ const link = (href: string) => (home || href === "#contact" || href.startsWith("
     </nav>
 
     <div class="ml-auto flex items-center gap-2 lg:ml-4">
+      <details class="mobile-nav" data-mobile-nav>
+        <summary aria-label="Меню сайта" title="Меню сайта">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="mobile-nav__bars" d="M5 8h14M5 16h14" />
+            <path class="mobile-nav__cross" d="m6 6 12 12M18 6 6 18" />
+          </svg>
+          <span>Меню</span>
+        </summary>
+        <nav class="mobile-nav__panel" aria-label="Разделы сайта">
+          <a href={link("#works")}>Работы <Icon name="arrow-right" class="size-4" /></a>
+          <a href="/services/" aria-current={Astro.url.pathname === "/services/" ? "page" : undefined}>Услуги <Icon name="arrow-right" class="size-4" /></a>
+          <a href={link("#contact")}>Контакты <Icon name="arrow-right" class="size-4" /></a>
+        </nav>
+      </details>
       <button
         type="button"
         class="sound-toggle size-11 place-items-center rounded-full border border-line bg-surface text-ink transition-[border-color,background-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-paper"
@@ -72,3 +80,33 @@ const link = (href: string) => (home || href === "#contact" || href.startsWith("
     </div>
   </div>
 </header>
+
+<style is:inline>
+  .mobile-nav { color:#111110 }
+  .mobile-nav>summary { display:flex;align-items:center;justify-content:center;gap:.35rem;min-width:44px;height:44px;padding:0 .7rem;border:1px solid #dcdad0;border-radius:999px;background:#fff;cursor:pointer;list-style:none;font-size:.875rem;font-weight:600 }
+  .mobile-nav>summary::-webkit-details-marker { display:none }
+  .mobile-nav[open]>summary { color:#111110;background:#ffd21a;border-color:#ffd21a }
+  .mobile-nav__cross,.mobile-nav[open] .mobile-nav__bars { display:none }
+  .mobile-nav[open] .mobile-nav__cross { display:inline }
+  .mobile-nav__panel { position:absolute;z-index:2;right:clamp(16px,5vw,36px);top:calc(100% + 8px);width:min(230px,calc(100vw - 32px));padding:6px;border:1px solid #dcdad0;border-radius:18px;background:#f8f7f3;box-shadow:0 12px 30px #11111026 }
+  .mobile-nav__panel a { display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:.55rem .8rem;border-radius:12px;color:#111110;font-size:.9375rem;font-weight:600 }
+  .mobile-nav__panel a:is(:hover,[aria-current="page"]) { background:#ffd21a }
+  .mobile-nav :is(summary,a):focus-visible { outline:2px solid #111110;outline-offset:2px }
+  @media(max-width:359px) { .mobile-nav>summary { padding:0 } .mobile-nav>summary span { display:none } }
+  @media(min-width:64rem) { .mobile-nav { display:none } }
+</style>
+<script is:inline>
+  (() => {
+    const menu = document.querySelector("[data-mobile-nav]");
+    if (!menu) return;
+    const toggle = menu.querySelector("summary");
+    document.addEventListener("click", event => {
+      if (!menu.open) return;
+      if (!menu.contains(event.target) || event.target.closest("a[href]")) menu.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.open) { menu.open = false; toggle.focus(); }
+    });
+    window.addEventListener("pageshow", () => { menu.open = false; });
+  })();
+</script>

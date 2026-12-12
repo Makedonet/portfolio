@@ -6,26 +6,24 @@ import { typo } from "../lib/typo";
 
 // Почему стоит выбрать меня. Каждый пункт подтверждают работы из works.ts.
 const reasons = [
-  ["Всё делаю сам.", "Тексты, дизайн, код и хостинг - без менеджеров и посредников."],
-  ["Замечу сбой раньше вас.", "Сайт и заявки проверяются автоматически каждые 10 минут."],
-  // У mc-project, шиномонтажа и мойки есть llms.txt и разметка для поисковиков.
-  ["Сайт понятен Алисе и ChatGPT.", "Нейросети и поисковики видят, что вы предлагаете, где находитесь и сколько это стоит."],
+  ["Один человек на весь проект.", "Структура, тексты, дизайн и запуск."],
+  ["После запуска не пропадаю.", "Слежу за сайтом и доставкой заявок."],
 ];
 
 // Слова заголовка поднимаются из-под маски по очереди (global.css, .hero-word).
 const title = ["Сайты"];
 const marked = ["под", "ключ"];
-const subtitle = ["от идеи", "до первых", "заявок"];
+const subtitle = ["для", "сложных", "услуг"];
 ---
 
-<section id="top" aria-labelledby="hero-title" class="relative overflow-x-clip">
+<section id="top" aria-labelledby="hero-title" class="hero-split relative isolate overflow-x-clip">
   {/* Текст прижат к верху, а не центрирован по высоте: иначе, когда шрифт
       приезжает после первой отрисовки и высота строк чуть меняется, вся
       колонка съезжала бы на половину разницы — это сдвиг макета (CLS). */}
-  <div class="hero-fit container-page relative grid gap-6 pt-10 pb-10 sm:pt-14 lg:min-h-[calc(var(--hero-base)+var(--hero-spare))] lg:grid-cols-12 lg:gap-8 lg:pt-[calc(3.5rem+var(--hero-shift))] lg:pb-16">
-    <div class="relative z-[3] lg:col-span-7">
+  <div class="hero-fit container-page relative grid lg:grid-cols-12">
+    <div class="hero-top-copy relative z-[3] lg:col-span-7">
       <h1 id="hero-title" class="font-display font-extrabold">
-        <span class="block text-[clamp(4.5rem,25vw,6.25rem)] leading-[0.95] sm:text-[7rem] lg:text-[6.25rem] xl:text-[7.5rem]">
+        <span class="hero-title-main block leading-[0.95]">
           {
             title.map((word, i) => (
               <span class="hero-mask">
@@ -50,7 +48,7 @@ const subtitle = ["от идеи", "до первых", "заявок"];
             }
           </span>
         </span>
-        <span class="mt-2 block text-[2.625rem] leading-none font-bold text-ink-2 sm:text-[3.25rem] xl:text-[3.75rem]">
+        <span class="hero-title-sub block leading-none font-bold text-ink-2">
           {
             subtitle.map((word, i) => (
               <>
@@ -65,35 +63,193 @@ const subtitle = ["от идеи", "до первых", "заявок"];
           }
         </span>
       </h1>
-      {/* Главный довод: результат заказчика. Цифры — из кейса mc-project в works.ts. */}
-      <a href="#works" class="mt-6 block max-w-[42rem] rounded-2xl bg-ink px-5 py-4 text-paper sm:px-6">
-        <span class="block font-display text-[2.125rem] leading-none font-bold text-accent sm:text-[2.75rem]" set:html={typo("20+ заявок на 300+ млн рублей")} />
-        <span class="mt-2 block text-[0.9375rem] leading-snug text-muted-dark sm:text-base" set:html={typo("С июля через сайт, который я сделал для немецкого концерна MC-Bauchemie")} />
-      </a>
-      <ul class="mt-5 grid max-w-[42rem] gap-2.5 text-base leading-snug text-ink-2 sm:text-[1.0625rem]">
+      <p class="hero-position-deck"><strong>Строительство, инженерия и B2B.</strong> Разбираюсь в вашей услуге, объясняю её клиентам и настраиваю приём заявок.</p>
+      {/* Цифры из кейса mc-project в works.ts. */}
+      <div class="hero-proof max-w-[42rem]" data-tilt="8" data-hero-result>
+        <a
+          href="/works/mc-project/"
+          aria-label="Кейс MC-Bauchemie: 20+ целевых заявок после запуска Яндекс Директа. 300+ млн рублей — оценка потенциальной прибыли по этим заявкам"
+          class="group hero-case-link relative block px-4 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:px-5"
+          data-tilt-target
+          data-depth="10"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-bold tracking-wider text-ink-2 uppercase">Кейс MC-Bauchemie · с июля 2026</span>
+            <span class="hero-case-arrow grid size-8 shrink-0 place-items-center rounded-full text-ink">
+              <Icon name="arrow-up-right" class="size-4" />
+            </span>
+          </div>
+          <div class="hero-position-metrics mt-1 grid grid-cols-[0.85fr_1.15fr] gap-3 sm:grid-cols-2 sm:gap-5">
+            <div class="min-w-0">
+              <span class="block font-display text-[2rem] leading-none font-bold text-ink sm:text-[2.625rem]">20+</span>
+              <span class="mt-1 block text-sm leading-tight text-muted">целевых заявок после запуска Яндекс Директа</span>
+            </div>
+            <div class="min-w-0 border-l border-line pl-3 sm:pl-5">
+              <span class="block font-display text-[2rem] leading-none font-bold whitespace-nowrap text-ink sm:text-[2.625rem]">300+ млн ₽</span>
+              <span class="mt-1 block text-sm leading-tight text-muted">оценка потенциальной прибыли по этим заявкам</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-bottom-copy on-dark relative z-[3] lg:col-span-7 lg:col-start-1 lg:row-start-2">
+      <ul class="hero-why grid max-w-[42rem] text-muted-dark">
         {
           reasons.map(([title, text]) => (
             <li>
-              <b class="font-bold text-ink" set:html={typo(title)} /> <span set:html={typo(text)} />
+              <b class="font-bold text-paper" set:html={typo(title)} /> <span set:html={typo(text)} />
             </li>
           ))
         }
       </ul>
-      <div class="mt-7 flex flex-wrap items-center gap-3">
-        <a href="#contact" class="btn btn-primary">Обсудить проект</a>
-        <a href="#works" class="btn btn-secondary">
-          Посмотреть работы
+      <div class="hero-actions flex flex-wrap items-center">
+        <a href="#contact" class="btn btn-accent">Обсудить проект</a>
+        <a href="#works" class="btn btn-ghost-dark">
+          Смотреть работы
           <Icon name="arrow-down" class="size-4" />
         </a>
       </div>
-      <p class="mt-6 text-[0.9375rem] text-muted">
+      <p class="hero-phone text-muted-dark">
         Или сразу позвоните:{" "}
-        <a href={phone.href} class="link-line phone-number inline-block pt-1 font-medium text-ink">{phone.display}</a>
+        <a href={phone.href} class="link-line link-line-dark phone-number inline-block pt-1 font-medium text-paper">{phone.display}</a>
       </p>
     </div>
 
-    <div class="lg:col-span-5">
+    <div class="hero-badge lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
       <Badge />
     </div>
   </div>
 </section>
+
+
+<style>
+  .hero-split {
+    background: var(--color-ink);
+    --split-slope: 0.044;
+    --split-edge: calc(100vw * var(--split-slope));
+    --split-bleed: calc((100vw - min(100vw, 78rem)) / 2 + 1.25rem);
+    --split-at-left: calc(var(--split-bleed) * var(--split-slope));
+  }
+  .hero-fit {
+    row-gap: clamp(.85rem, 2.4svh, 1.65rem);
+    column-gap: 2rem;
+    padding-block: clamp(1.05rem, 3.5svh, 2.6rem) 1.5rem;
+  }
+  .hero-title-main { font-size: clamp(2.85rem, 13vw, 6.25rem); }
+  .hero-title-sub { margin-top: .3rem; font-size: clamp(1.5rem, 7.3vw, 3.25rem); }
+  .hero-proof { margin-top: clamp(.65rem, 1.8svh, 1.25rem); }
+  .hero-why { gap: clamp(.3rem, .9svh, .6rem); font-size: clamp(.9rem, 2.25vw, 1.0625rem); line-height: 1.24; }
+  .hero-actions { margin-top: clamp(.7rem, 1.9svh, 1.25rem); gap: .55rem; }
+  .hero-phone { margin-top: clamp(.5rem, 1.3svh, 1rem); font-size: .9375rem; }
+  .hero-badge { margin-top: .35rem; }
+  @media (max-width: 639px) {
+    .hero-actions .btn { flex: 1 1 auto; min-height: 2.75rem; padding-inline: .75rem; font-size: .875rem; white-space: nowrap; }
+    .hero-proof .hero-case-link { padding-top: .45rem; }
+    .hero-proof .hero-case-arrow { inline-size: 1.6rem; block-size: 1.6rem; }
+    .hero-proof .font-display { font-size: clamp(1.625rem, 7vw, 2rem); }
+  }
+  @media (max-width: 359px), (max-width: 639px) and (max-height: 620px) {
+    .hero-fit { row-gap: .65rem; padding-top: .85rem; }
+    .hero-title-main { font-size: clamp(2.35rem, 12.2vw, 3.15rem); }
+    .hero-title-sub { font-size: clamp(1.28rem, 6.6vw, 1.75rem); }
+    .hero-why { font-size: .875rem; }
+    .hero-phone { font-size: .875rem; }
+  }
+  @media (max-width: 359px) {
+    .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: .4rem; }
+    .hero-actions .btn { padding-inline: .35rem; gap: .25rem; }
+    .hero-actions .btn svg { width: .75rem; }
+  }
+  @media (min-width: 1024px) and (max-height: 650px) {
+    .hero-split .hero-fit { padding-block: .95rem .6rem; row-gap: .75rem; }
+    .hero-actions { margin-top: .55rem; }
+    .hero-phone { margin-top: .4rem; }
+  }
+  .hero-top-copy::before,
+  .hero-top-copy::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--split-bleed));
+    width: 100vw;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .hero-top-copy::before {
+    top: -25rem;
+    bottom: calc(-1 * var(--split-at-left) + 1px);
+    background: var(--color-paper);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--split-edge)), 0 100%);
+  }
+  .hero-top-copy::after {
+    height: calc(var(--split-edge) + 2.5rem);
+    bottom: calc(-1.5rem - var(--split-at-left));
+    background-image: radial-gradient(circle, rgb(255 210 26 / .25) 0.9px, transparent 1.15px);
+    background-size: 7px 7px;
+    mask-image: radial-gradient(ellipse at 86% 27%, black 2%, transparent 65%);
+    clip-path: polygon(0 calc(100% - 1.5rem), 100% calc(100% - 1.5rem - var(--split-edge)), 100% 100%, 0 100%);
+  }
+  [data-hero-result] { container-type: inline-size; }
+  .hero-case-link {
+    --case-rise: calc(100cqw * var(--split-slope));
+    padding-bottom: calc(.75rem + var(--case-rise));
+    isolation: isolate;
+  }
+  .hero-case-link::before,
+  .hero-case-link::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: 0.9rem 0.9rem 0 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--case-rise)), 0 100%);
+  }
+  .hero-case-link::before {
+    inset: 0;
+    background: rgb(17 17 16 / .17);
+    z-index: -2;
+    transition: background-color .2s ease;
+  }
+  .hero-case-link::after {
+    inset: 1px;
+    background: color-mix(in srgb, white 51%, var(--color-paper));
+    z-index: -1;
+  }
+  .hero-case-link:hover::before { background: rgb(17 17 16 / .45); }
+  .hero-case-arrow { background: var(--color-accent); }
+  .hero-bottom-copy :is(a, button):focus-visible {
+    outline-color: var(--color-accent);
+  }
+  @media (min-width: 768px) {
+    .hero-split { --split-bleed: calc((100vw - min(100vw, 78rem)) / 2 + 2rem); }
+  }
+  @media (min-width: 1024px) {
+    .hero-fit {
+      --hero-spare: max(0px, 100svh - 52rem);
+      --hero-shift: min(var(--hero-spare) / 2, 8rem);
+      grid-template-rows: max-content 1fr;
+      min-height: calc(100svh - 4.5rem - 1px);
+      padding-block: calc(clamp(1.15rem, 4.2svh, 3.5rem) + var(--hero-shift)) 1.5rem;
+    }
+    .hero-title-main { font-size: clamp(3.75rem, min(8.35vw, 13.2svh), 7.5rem); }
+    .hero-title-sub { margin-top: .4rem; font-size: clamp(2rem, min(4.25vw, 6svh), 3.75rem); }
+    .hero-badge { margin-top: 0; }
+  }
+  @media (min-width: 1024px) and (max-height: 740px) {
+    .hero-fit { row-gap: .9rem; }
+    .hero-why { font-size: .9375rem; }
+  }
+</style>
+
+<style is:inline>
+  .hero-position-deck { margin-top:clamp(.65rem,1.4svh,1rem);max-width:35rem;color:#53524a;font-size:clamp(.92rem,2.1vw,1.125rem);line-height:1.38 }
+  .hero-position-deck strong { color:#111110 }
+  .hero-split .hero-position-metrics > :first-child > :first-child { font-size:clamp(2.4rem,4vw,3.8rem) }
+  .hero-split .hero-position-metrics > :last-child > :first-child { font-size:clamp(1.65rem,2.6vw,2.6rem) }
+  @media(max-width:359px) { .hero-position-deck { font-size:.86rem;line-height:1.28 } }
+  @media(max-width:479px) and (max-height:640px) {
+    .hero-position-deck { margin-top:.4rem }
+    .hero-proof .text-sm { font-size:.76rem }
+    .hero-split .hero-position-metrics > :first-child > :first-child { font-size:2rem }
+    .hero-split .hero-position-metrics > :last-child > :first-child { font-size:1.5rem }
+  }
+</style>

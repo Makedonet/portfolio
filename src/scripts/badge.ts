@@ -64,7 +64,6 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
   const front = root.querySelector<HTMLElement>('[data-badge-face="front"]')!;
   const back = root.querySelector<HTMLElement>('[data-badge-face="back"]')!;
   const portraitBox = root.querySelector<HTMLElement>("[data-portrait]")!;
-  const band = root.querySelector<HTMLElement>("[data-badge-band]")!;
   const tip = root.querySelector<HTMLElement>("[data-badge-tip]")!;
   const colorImage = root.querySelector<HTMLImageElement>("[data-portrait-color]")!;
   const cleanups: Array<() => void> = [];
@@ -423,6 +422,7 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
   const finishScratch = () => {
     scratching = false;
     revealed = true;
+    portraitBox.removeAttribute("data-scratch-ready");
     relax();
     portrait?.blast(lastScratch.x, lastScratch.y);
     setTip(TIP_DONE);
@@ -437,6 +437,7 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
   const tapPortrait = (at: ReturnType<typeof locate>) => {
     if (revealed) {
       revealed = false;
+      portraitBox.setAttribute("data-scratch-ready", "");
       portrait?.restore();
       button.classList.remove("is-calling");
       setTip(TIP_START);
@@ -461,13 +462,14 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
   };
 
   listen(card, "pointerdown", (event: PointerEvent) => {
-    if (event.button !== 0 || (event.target as Element).closest("a, button")) return;
+    const hit = event.target as Element;
+    if (press || !event.isPrimary || event.button !== 0 || hit.closest("a, button")) return;
     // Вход ещё качается — отдаём визитку физике.
     swing.getAnimations().forEach((animation) => animation.finish());
     const mouse = event.pointerType === "mouse";
-    // Палец на портрете: ниже портрета — чёрная полоса с именем, за неё хватают.
-    const at = locate(event.clientX, event.clientY);
-    const zone = !mouse && face === 0 && Boolean(portrait) && at.ly - A < band.offsetTop;
+    const zone = !mouse && face === 0 && Boolean(portrait) && portraitBox.contains(hit);
+    // Не переворачиваем визитку по случайному тапу, пока фото загружается.
+    if (!mouse && face === 0 && portraitBox.contains(hit) && !portrait) return;
     press = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, mouse, zone };
     samples = [{ x: event.clientX, y: event.clientY, t: event.timeStamp }];
     if (press.mouse) event.preventDefault();
@@ -478,9 +480,8 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
     if (press && event.pointerId === press.id) {
       const dx = event.clientX - press.x;
       const dy = event.clientY - press.y;
-      // Вертикальный свайп заберёт браузер (touch-action: pan-y) и пришлёт
-      // pointercancel: это прокрутка страницы, её не трогаем.
-      if (!press.moved && !press.mouse && Math.abs(dy) > Math.abs(dx)) return;
+      // За пределами активного портрета вертикальное движение остаётся скроллом.
+      if (!press.moved && !press.mouse && !(press.zone && !revealed) && Math.abs(dy) > Math.abs(dx)) return;
       if (!press.moved && Math.hypot(dx, dy) > 6) {
         press.moved = true;
         card.setPointerCapture(event.pointerId);
@@ -558,7 +559,7 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
         p.px = p.x - (p.x - p.px) * 0.6;
         p.py = p.y - (p.y - p.py) * 0.6;
       }
-      if (Math.abs(v.x) > 400) {
+      if (!cancelled && Math.abs(v.x) > 400) {
         freeSpin = true;
         omega = gsap.utils.clamp(-1300, 1300, omega + v.x * 0.3);
         play("whoosh");
@@ -568,6 +569,10 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
   };
   listen(card, "pointerup", (event: PointerEvent) => release(event, false));
   listen(card, "pointercancel", (event: PointerEvent) => release(event, true));
+  listen(card, "lostpointercapture", (event: PointerEvent) => {
+    // Перенос неявного захвата с canvas на карточку тоже даёт lostpointercapture.
+    if (event.target === card) release(event, true);
+  });
 
   listen(card, "pointerleave", (event: PointerEvent) => {
     if (event.pointerType !== "mouse" || press) return;
@@ -602,6 +607,7 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
     void Promise.all([createPortrait(portraitBox), load(colorImage)]).then(([p]) => {
       portrait = p;
       if (!p) return;
+      portraitBox.setAttribute("data-scratch-ready", "");
       setTip(TIP_START);
     });
   };
@@ -641,6 +647,7 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
   if (fine) {
     void createPortrait(portraitBox).then((p) => {
       portrait = p;
+      if (p) portraitBox.setAttribute("data-scratch-ready", "");
     });
   }
 
@@ -656,6 +663,7 @@ export function initBadge(root: HTMLElement, motion: boolean, fine: boolean): ()
     front.style.transform = "";
     back.style.transform = "";
     root.querySelectorAll<SVGPathElement>("[data-strap]").forEach((p) => p.dataset.d && p.setAttribute("d", p.dataset.d));
+    portraitBox.removeAttribute("data-scratch-ready");
     portraitBox.classList.remove("portrait-live");
     showFace(0);
     showSide(0);

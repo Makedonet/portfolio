@@ -10,6 +10,9 @@
 // Палец только смотрим (слушатели пассивные): вертикальный свайп листает страницу.
 // Считается, только пока блоки на экране. Нет WebGL — холстов нет.
 
+import { createImpacts, FRONT_ORIGIN, FRONT_DECELERATION } from "./light-impact";
+import { createBearStamps } from "./light-stamp";
+
 const LINKS = 6;
 const RIPPLES = 6;
 const RIPPLE_LIFE = 2.2; // с
@@ -90,14 +93,41 @@ void main() {
   tone *= mix(.82, 1.08, noise(center / 150. + warp / 300. + uTime * .06));
   tone *= .92 + .16 * hash(id * .01);
 
-  // Кольцо: расходится и плавно тормозит, спереди край резкий, сзади шлейф.
-  float swell = 0.;
+  // Как оттиск на бумаге: двойная гравированная кромка, затихающие
+  // изолинии и короткие риски. У каждого касания своя ориентация.
+  float swell = 0., etch = 0.;
   for (int i = 0; i < ${RIPPLES}; i++) {
     float age = uRipple[i].z;
     if (age < 0.) continue;
+    vec2 delta = p - uRipple[i].xy;
+    float dist = length(delta);
     float life = age / ${RIPPLE_LIFE.toFixed(1)};
-    float d = distance(center, uRipple[i].xy) - 30. - uWave * (1. - pow(1. - life, 2.));
-    swell += exp(-d * d / (d > 0. ? 300. : 3000.)) * pow(1. - life, 1.3);
+    float front = ${FRONT_ORIGIN.toFixed(1)} + uWave * (1. - pow(1. - life, ${FRONT_DECELERATION}));
+    float off = dist - front;
+    if (off > 26. || off < -88.) continue;
+    float angle = atan(delta.y, delta.x + .00001);
+    float seed = hash(floor(uRipple[i].xy / 9.)) * 6.28318;
+    float f = smoothstep(0., .18, life);
+    float bend = f * (6. * sin(5. * angle + seed + life) + 3. * sin(9. * angle - seed - life * 2.));
+    float d = off + bend;
+    float fade = (1. - smoothstep(.44, 1., life)) * smoothstep(0., .035, life);
+    float twill = .68 + .32 * sin(3. * angle + seed - life * 5.);
+    float lead = 1. - smoothstep(.65, 2.35, abs(d));
+    float echo = 1. - smoothstep(.35, 1.55, abs(d + 10. + 2. * sin(3. * angle)));
+    float ghost = 1. - smoothstep(.4, 1.75, abs(d + 29. + 4. * sin(4. * angle - seed)));
+    // A packet runs around the contour; lights mark connections, not ruler ticks.
+    float turn = (angle + seed * .12) * 1.90986;
+    float group = floor(turn);
+    float gateway = (fract(turn) - .5) * 47.;
+    float altitude = d + 19. + 8. * sin(group * 2.4 + seed);
+    float node = 1. - smoothstep(.7, 3.8, length(vec2(gateway, altitude)));
+    float relay = (1. - smoothstep(.4, 1.7, abs(gateway)))
+      * (smoothstep(-32., -28., d) - smoothstep(-3., 1., d));
+    float packet = .40 + .60 * smoothstep(.1, .95, .5 + .5 * cos(angle - life * 7. + seed));
+    float engraved = .78 * lead * twill + .34 * echo + .25 * ghost * twill
+      + (.82 * node + .23 * relay) * packet * f;
+    etch += engraved * fade;
+    swell += exp(-d * d / (d > 0. ? 46. : 515.)) * fade * (.48 + .42 * twill);
   }
   float quiet = calm(center);
   tone = clamp(tone + swell * .95, 0., 1.) * quiet;
@@ -111,8 +141,11 @@ void main() {
   float glow = 1. - exp(-field(p + warp) * .5 * uHeat);
   glow *= glow * .1 * quiet;
   float alpha = 1. - (1. - glow) * (1. - dotMask * (.3 + .55 * tone + .15 * uPunch));
+  etch = clamp(etch * quiet, 0., .86);
+  alpha = 1. - (1. - alpha) * (1. - etch);
   alpha += (hash(gl_FragCoord.xy * .37) - .5) * step(.002, alpha) * 2.5 / 255.;
   vec3 color = mix(vec3(.86, .5, .07), vec3(1., .831, .231), smoothstep(.1, .55, tone));
+  color = mix(color, vec3(1., .904, .50), etch * .9);
   gl_FragColor = vec4(color * alpha, alpha);
 }`;
 
@@ -165,15 +198,27 @@ function createSurface(el: HTMLElement): Surface | null {
 export function initLight(): () => void {
   const contact = document.querySelector<HTMLElement>("#contact");
   const footer = document.querySelector<HTMLElement>("footer");
-  if (!contact || !footer) return () => {};
-  const blocks = [contact, footer];
+  const hero = document.querySelector<HTMLElement>(".hero-split");
+  const stops = [
+    ...(contact && footer ? [initField(contact, footer)] : []),
+    ...(hero ? [initField(hero)] : []),
+  ];
+  return () => { stops.forEach((stop) => stop()); };
+}
+
+function initField(contact: HTMLElement, footer?: HTMLElement): () => void {
+  const blocks = footer ? [contact, footer] : [contact];
+  const isHero = !footer;
+  const heroCopy = isHero ? contact.querySelector<HTMLElement>(".hero-top-copy") : null;
+  const impacts = createImpacts(contact, footer);
+  const stamps = createBearStamps(contact, footer);
   const calmBlocks = blocks.flatMap((block) => [...block.querySelectorAll<HTMLElement>("[data-light-calm]")]).slice(0, CALMS);
 
   // Холсты — при первом приближении к блокам: до них многие не долистывают.
   let surfaces: Surface[] = [];
   let built = false;
   /** Понижается, если кадры не успевают. */
-  let maxDpr = 2;
+  let maxDpr = isHero ? 1.5 : 2;
   let slowFrames = 0;
 
   // Координаты света — от левого верхнего угла контактов: прокрутка его не двигает.
@@ -216,11 +261,11 @@ export function initLight(): () => void {
     } else slowFrames = Math.max(0, slowFrames - 1);
 
     const zone = contact.getBoundingClientRect();
-    const footerRect = footer.getBoundingClientRect();
+    const footerRect = footer?.getBoundingClientRect() ?? zone;
     const zoneBottom = footerRect.bottom;
 
     // Цель: курсор, если он в блоках на экране, иначе медленный обход видимой части.
-    const inside = pointer && pointer.y >= zone.top && pointer.y <= zoneBottom;
+    const inside = !isHero && pointer && pointer.y >= zone.top && pointer.y <= zoneBottom;
     let tx: number;
     let ty: number;
     if (inside) {
@@ -267,6 +312,7 @@ export function initLight(): () => void {
         rippleData[nextRipple * 3] = charge.x;
         rippleData[nextRipple * 3 + 1] = charge.y;
         rippleData[nextRipple * 3 + 2] = 0;
+        impacts.reset(nextRipple);
         nextRipple = (nextRipple + 1) % RIPPLES;
         charge = null;
         spent = 1;
@@ -278,7 +324,7 @@ export function initLight(): () => void {
 
     // На скорости и под рукой свет горит ярче, сам по себе — вполсилы.
     const speed = Math.hypot(velocity.x, velocity.y);
-    const wantHeat = (inside ? 0.86 : 0.62) + Math.min(speed / 2600, 0.34);
+    const wantHeat = isHero ? 0 : (inside ? 0.86 : 0.62) + Math.min(speed / 2600, 0.34);
     heat += (wantHeat - heat) * (1 - Math.exp(-dt * 3));
     const breath = 1 + 0.06 * Math.sin(time * 0.9);
     const size = Math.min(42 + zone.width * 0.026, 78) * breath * (1 - 0.6 * gather);
@@ -304,6 +350,8 @@ export function initLight(): () => void {
       else rippling = true;
     }
     const bound = rippling ? 1e5 : reach * 2.2 + 100;
+    const waveReach = Math.hypot(zone.width, innerHeight) * 0.6;
+    if (rippling) impacts.update(rippleData, RIPPLE_LIFE, waveReach, zone);
 
     calmBlocks.forEach((block, i) => {
       const r = block.getBoundingClientRect();
@@ -330,7 +378,7 @@ export function initLight(): () => void {
       gl.uniform1f(u.uCell!, zone.width < 640 ? 6 : 8);
       gl.uniform1f(u.uTime!, time);
       gl.uniform1f(u.uHeat!, heat * ignition * (1 + 1.6 * punch) * (1 - 0.9 * spent));
-      gl.uniform1f(u.uWave!, Math.hypot(zone.width, innerHeight) * 0.6);
+      gl.uniform1f(u.uWave!, waveReach);
       gl.uniform1f(u.uLoose!, 1 - 0.9 * gather);
       gl.uniform1f(u.uPunch!, punch);
       gl.uniform3f(u.uBound!, chain[0]!.x, chain[0]!.y, bound);
@@ -344,6 +392,7 @@ export function initLight(): () => void {
         canvas.classList.add("is-on");
       }
     });
+    if (isHero && !charge && !rippling) stop();
   };
 
   const start = () => {
@@ -359,11 +408,11 @@ export function initLight(): () => void {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
-      if (visible.size && !built) {
+      if (!isHero && visible.size && !built) {
         built = true;
         surfaces = blocks.map(createSurface).filter((surface): surface is Surface => !!surface);
       }
-      if (visible.size) start();
+      if (visible.size && (!isHero || charge || rippleData.some((age, index) => index % 3 === 2 && age >= 0))) start();
       else stop();
     },
     { rootMargin: "120px 0px" },
@@ -385,7 +434,22 @@ export function initLight(): () => void {
     // стягивается, новые нажатия ждут выстрела.
     if (!event.detail || charge) return;
     const zone = contact.getBoundingClientRect();
-    charge = { x: event.clientX - zone.left, y: event.clientY - zone.top, left: CHARGE };
+    const copy = heroCopy?.getBoundingClientRect();
+    const edge = copy ? (x: number) => copy.bottom + (copy.left - x) * .044 - 1 : undefined;
+    if (isHero) {
+      const target = event.target as Element | null;
+      if (!edge || event.clientY < edge(event.clientX) + 2
+        || target?.closest("a, button, [data-badge-card], [data-sticker]")) return;
+      if (!built) {
+        built = true;
+        const surface = createSurface(contact);
+        if (surface) surfaces = [surface];
+      }
+    }
+    const origin = stamps.print(event.clientX, event.clientY, zone, edge);
+    if (!surfaces.length) return;
+    charge = { ...origin, left: CHARGE };
+    if (isHero) start();
   };
   const passive = { passive: true };
   blocks.forEach((block) => {
@@ -401,6 +465,8 @@ export function initLight(): () => void {
   return () => {
     stop();
     observer.disconnect();
+    impacts.clear();
+    stamps.clear();
     blocks.forEach((block) => {
       block.removeEventListener("pointermove", onMove);
       block.removeEventListener("pointerleave", onLeave);

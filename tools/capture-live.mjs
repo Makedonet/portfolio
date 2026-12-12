@@ -276,7 +276,11 @@ for (const job of jobs) {
     return { header, tops, height: document.documentElement.scrollHeight, vh: innerHeight, hidden };
   });
 
-  const height = Math.min(info.height, job.maxHeight);
+  // Некоторые кейсы показывают основную страницу без стороннего виджета в футере.
+  const end = job.endAt ? await page.locator(job.endAt).first().evaluate(
+    (el) => Math.round(el.getBoundingClientRect().top + scrollY),
+  ) : Infinity;
+  const height = Math.min(info.height, job.maxHeight, end);
   const vh = info.vh;
   // Остановки: край секции под шапкой; ближе 0.55 экрана к предыдущей — пропускаем.
   const stops = [];

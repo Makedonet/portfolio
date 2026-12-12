@@ -1,0 +1,282 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Header from "../../../components/Header.astro";
+import Contact from "../../../components/Contact.astro";
+import Footer from "../../../components/Footer.astro";
+import Icon from "../../../components/Icon.astro";
+import MetricValue from "../../../components/MetricValue.astro";
+import LiveWindow from "../../../components/LiveWindow.astro";
+import { works } from "../../../data/works";
+import { engineering as e } from "../../../data/engineering";
+import { site } from "../../../data/site";
+const words = e.title.split(" ");
+const mc = works.find((work) => work.id === "mc-project")!;
+const phone = mc.screens.mobile;
+---
+
+<Layout title={`${e.title} | ${site.name}`} description={e.description}>
+  <Header />
+  <main id="main" tabindex="-1" class="outline-none">
+    <article class="eng">
+      <div class="container-page">
+        <nav class="eng-crumb" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/services/">Услуги</a><span aria-hidden="true">/</span><span aria-current="page">Строительство и инженерия</span></nav>
+        <section class="eng-intro" aria-labelledby="eng-title" data-case>
+          <div class="eng-copy">
+            <h1 id="eng-title" aria-label={e.title}><span aria-hidden="true">{words.map((word, i) => <><span class="hero-mask"><span class="hero-word" style={`--i: ${i}`}>{word}</span></span>{i < words.length - 1 && " "}</>)}</span></h1>
+            <p class="eng-lead">{e.lead}</p>
+            <div class="eng-actions">
+              <a class="btn btn-primary" href="#contact">Обсудить сайт</a>
+              <a class="btn btn-secondary" href="#site-formats">Форматы и стоимость <Icon name="arrow-down" class="size-4" /></a>
+            </div>
+            <p class="eng-geo">Максим Медведев, Санкт-Петербург. Работаю удалённо.</p>
+          </div>
+          <div class="eng-showcase" data-live-group data-tilt="5">
+            <div class="eng-devices" data-tilt-target>
+              <div data-case-visual data-vt="mc-project">
+                <LiveWindow scenes={mc.screens.desktop} device="desktop"
+                  sizes="(min-width: 1280px) 29rem, (min-width: 901px) 41vw, 82vw"
+                  label="Сайт MC Project в окне браузера" href="/works/mc-project/"
+                  toggle={mc.urlLabel} delay={0.3} eager priority />
+              </div>
+              {phone && <div class="eng-device-phone" data-depth="18">
+                <div data-case-phone>
+                  <LiveWindow scenes={[phone]} device="mobile"
+                    sizes="(min-width: 901px) 8rem, 24vw"
+                    label="Мобильная версия сайта MC Project" href="/works/mc-project/" delay={1.3} />
+                </div>
+              </div>}
+            </div>
+            <a class="eng-case-link" href="/works/mc-project/">Смотреть кейс MC Project <Icon name="arrow-up-right" class="size-4" /></a>
+          </div>
+        </section>
+
+        <section class="eng-section eng-scope" aria-labelledby="eng-scope-title">
+          <h2 id="eng-scope-title" data-split>Что входит в разработку</h2>
+          <div class="eng-blocks" data-stagger>
+            {e.blocks.map((block) => <section class="eng-block"><h3>{block.title}</h3><p>{block.copy}</p></section>)}
+          </div>
+        </section>
+
+        <section class="eng-section eng-route" aria-labelledby="eng-route-title">
+          <h2 id="eng-route-title" data-split>От задачи на объекте до заявки</h2>
+          <ol data-stagger>
+            {e.route.map((step, i) => <li><span class="eng-route-index" aria-hidden="true">{i + 1}</span><div><h3>{step.title}</h3><p>{step.copy}</p></div></li>)}
+          </ol>
+        </section>
+      </div>
+
+      <section id="mc-case" class="eng-case on-dark" aria-labelledby="eng-case-title">
+        <div class="container-page eng-case-grid">
+          <div>
+            <h2 id="eng-case-title" data-split>MC Project: сайт по геотехнике</h2>
+            <div data-fade>
+              <p>Для направления MC-Bauchemie собрал страницы услуг, разборы вроде «Просели полы цеха» и кейсы с замерами на объектах. На сайте можно отправить задание и приложить документы.</p>
+              <a class="btn btn-accent" href="/works/mc-project/">Читать кейс MC Project <Icon name="arrow-up-right" class="size-4" /></a>
+            </div>
+          </div>
+          <div>
+            <dl class="eng-metrics" data-stagger>
+              <div><dt><MetricValue value="20+" /></dt><dd>целевых заявок через сайт после запуска Яндекс Директа</dd></div>
+              <div><dt><MetricValue value="300+ млн ₽" /></dt><dd>оценка потенциальной прибыли по этим заявкам</dd></div>
+            </dl>
+            <p class="eng-note" data-fade>Оценка на ноябрь 2026 года, не полученная прибыль и не выручка.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container-page eng-second" aria-labelledby="eng-ti-title">
+        <div><h2 id="eng-ti-title" data-split>Редизайн «Технологий инъектирования»</h2><p data-fade>Подготовил 15 адаптивных HTML/CSS-шаблонов на основе 57 страниц существующего сайта. Внедрение в WordPress в этот этап не входило.</p></div>
+        <div data-fade><a class="btn btn-secondary" href="/works/ti-redesign/">Смотреть редизайн <Icon name="arrow-up-right" class="size-4" /></a></div>
+      </section>
+
+      <section id="site-formats" class="container-page eng-section eng-formats" aria-labelledby="eng-formats-title">
+        <h2 id="eng-formats-title" data-split>Форматы сайта и стоимость</h2>
+        <div class="eng-choices" data-stagger>
+          {e.formats.map((option, i) => <section>
+            <svg class="eng-format-drawing" viewBox="0 0 300 160" fill="none" aria-hidden="true" focusable="false">
+              <g class="eng-drawing-grid"><path d="M12 32h276M12 64h276M12 96h276M12 128h276M26 13v134M57 13v134M88 13v134M119 13v134M150 13v134M181 13v134M212 13v134M243 13v134M274 13v134"/></g>
+              {i === 0 ? <>
+                <rect class="eng-drawing-paper" x="30" y="13" width="240" height="134" rx="8"/>
+                <rect class="eng-drawing-top" x="30" y="13" width="240" height="19" rx="7"/>
+                <path class="eng-drawing-rule" d="M30 32h240"/><circle class="eng-drawing-dot" cx="42" cy="23" r="2"/><circle class="eng-drawing-dot" cx="50" cy="23" r="2"/><circle class="eng-drawing-dot" cx="58" cy="23" r="2"/>
+                <text x="45" y="55" class="eng-drawing-title">Усиление фундамента</text>
+                <rect class="eng-drawing-art" x="45" y="65" width="105" height="64" rx="5"/>
+                <path class="eng-drawing-tech" d="M51 83h92m-92 32h92M62 112V89h68v23M82 88v22m29-22v22m-57 12h88"/>
+                <path class="eng-drawing-yellow-line" d="M97 69v31m-4-4 4 4 4-4"/>
+                <text x="164" y="80" class="eng-drawing-label">Метод работ</text><text x="164" y="99" class="eng-drawing-label">Пример объекта</text>
+                <rect class="eng-drawing-button" x="160" y="109" width="98" height="23" rx="5"/>
+                <text x="209" y="125" class="eng-drawing-button-label" text-anchor="middle">Оставить заявку</text>
+              </> : i === 1 ? <>
+                <path class="eng-drawing-rule" d="M150 52v22m-94 19V74h188v19m-94-19v19"/>
+                <rect class="eng-drawing-paper" x="86" y="16" width="128" height="37" rx="7"/>
+                <text x="150" y="39" class="eng-drawing-title" text-anchor="middle">Главная</text>
+                <circle class="eng-drawing-marker" cx="150" cy="74" r="4"/>
+                <g class="eng-drawing-paper"><rect x="17" y="93" width="78" height="43" rx="6"/><rect x="111" y="93" width="78" height="43" rx="6"/><rect x="205" y="93" width="78" height="43" rx="6"/></g>
+                <g class="eng-drawing-label" text-anchor="middle"><text x="56" y="118">Услуги</text><text x="150" y="118">Объекты</text><text x="244" y="118">Документы</text></g>
+                <path class="eng-drawing-rule" d="M28 103h12m82 0h12m82 0h12"/>
+              </> : <>
+                <text x="64" y="28" class="eng-drawing-label" text-anchor="middle">До</text><text x="230" y="28" class="eng-drawing-title" text-anchor="middle">После</text>
+                <rect class="eng-drawing-old" x="15" y="37" width="98" height="107" rx="7"/>
+                <path class="eng-drawing-old-line" d="M15 52h98m-85 15h64m-64 8h74m-74 8h67m-67 8h73m-73 8h61m-61 8h72m-72 8h58m-58 8h37"/>
+                <path class="eng-drawing-yellow-line" d="M128 91h40m-9-8 9 8-9 8"/>
+                <rect class="eng-drawing-paper" x="181" y="37" width="104" height="107" rx="7"/>
+                <path class="eng-drawing-rule" d="M181 52h104"/>
+                <text x="233" y="71" class="eng-drawing-label" text-anchor="middle">Услуги</text>
+                <rect class="eng-drawing-art" x="191" y="80" width="36" height="27" rx="4"/><rect class="eng-drawing-art" x="235" y="80" width="40" height="27" rx="4"/>
+                <path class="eng-drawing-tech" d="M196 98l8-10 6 6 4-5 7 9m18 0 9-9 8 5 5-6 7 10"/>
+                <rect class="eng-drawing-button" x="199" y="114" width="68" height="20" rx="5"/>
+                <text x="233" y="128" class="eng-drawing-button-label" text-anchor="middle">Заявка</text>
+              </>}
+            </svg>
+            <div class="eng-format-copy"><h3>{option.name}</h3><p>{option.use}</p><p>{option.scope}</p></div>
+          </section>)}
+        </div>
+        <div class="eng-brief" data-fade><p>{e.estimate}</p><a class="btn btn-primary" href="#contact">Обсудить смету</a></div>
+      </section>
+
+      <section class="container-page eng-section eng-process" aria-labelledby="eng-process-title">
+        <h2 id="eng-process-title" data-split>Как работаю</h2>
+        <ol class="eng-steps" data-stagger>
+          {e.steps.map((step, i) => <li><span class="eng-step-index" aria-hidden="true">{i + 1}</span><h3>{step.title}</h3><p>{step.copy}</p></li>)}
+        </ol>
+      </section>
+
+      <section class="container-page eng-section eng-faq" aria-labelledby="eng-faq-title">
+        <h2 id="eng-faq-title" data-split>Частые вопросы</h2>
+        <div class="eng-faq-list" data-eng-faq data-stagger>
+          {e.faq.map((question) => <details><summary>{question.title}<span aria-hidden="true"></span></summary><div class="eng-faq-panel"><p>{question.copy}</p></div></details>)}
+        </div>
+      </section>
+    </article>
+    <Contact />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .eng{--rail:var(--color-line);--yellow:var(--color-accent);background:var(--color-paper)}
+  .eng-crumb{display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:center;padding-top:1.55rem;font-size:.83rem;color:var(--color-muted)}
+  .eng-crumb a{border-radius:.22em;text-decoration:none;transition:color .25s var(--ease-out)}
+  .eng-crumb a:is(:hover,:focus-visible){color:#805b00;text-decoration:none}
+  @media(prefers-reduced-motion:reduce){.eng-crumb a{transition:none}}
+  .eng-intro{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:clamp(2rem,4vw,4.1rem);padding:clamp(2.2rem,5.2vw,4.9rem) 0}
+  .eng-copy,.eng-showcase,.eng-case-grid>div{min-width:0}
+  .eng h1,.eng h2,.eng h3{font-family:var(--font-display),var(--font-sans),sans-serif;font-weight:700}
+  .eng h1{max-width:17ch;margin:0 0 1.15rem;font-size:clamp(2.48rem,5.25vw,5.25rem);line-height:.98;letter-spacing:-.04em}
+  .eng h2{max-width:27ch;font-size:clamp(2.1rem,4.15vw,4.2rem);line-height:1.02;letter-spacing:-.03em}
+  .eng h3{font-size:clamp(1.34rem,2.1vw,1.9rem);line-height:1.12}
+  .eng p{line-height:1.6}
+  .eng-lead{max-width:49ch;color:var(--color-ink-2);font-size:clamp(1.02rem,1.44vw,1.25rem)}
+  .eng-geo{color:var(--color-muted);font-size:.87rem;margin-top:.85rem}
+  .eng-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1.5rem}
+  .eng-actions .btn{padding-inline:1.15rem}
+  .eng-showcase{min-width:0}
+  .eng-devices{position:relative;padding-right:9%;padding-bottom:clamp(1.7rem,2.4vw,2.5rem)}
+  .eng-device-phone{position:absolute;right:0;bottom:0;width:24%}
+  .eng-case-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.38rem;font-size:.92rem;font-weight:700}
+  .eng-case-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.22em}
+  .eng-section{padding-block:clamp(2rem,4.5vw,4.1rem)}
+  .eng-section>h2{margin-bottom:clamp(1.25rem,3vw,2.1rem)}
+  .eng-scope{border-top:1px solid var(--rail)}
+  .eng-blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.1rem,4vw,3rem)}
+  .eng-block{border-top:1px solid var(--rail);padding:1rem 0 1.18rem}
+  .eng-block p,.eng-choices p,.eng-steps p,.eng-brief p,.eng-second p{color:var(--color-muted);margin-top:.42rem;max-width:56ch}
+  .eng-route{padding:clamp(1.2rem,3.8vw,3rem);margin-bottom:clamp(2.2rem,6vw,4.75rem);background:#faf9f5;border:1px solid var(--rail);border-radius:1rem}
+  .eng-route ol,.eng-steps{display:grid;gap:clamp(.9rem,2.7vw,2rem);list-style:none;padding:0}
+  .eng-route ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .eng-route li{position:relative;display:grid;grid-template-rows:auto 1fr;gap:.75rem}
+  .eng-route li:not(:last-child)::after{content:"";position:absolute;top:.925rem;left:2.55rem;width:calc(100% - 1.8rem);height:1px;background:#a9a597}
+  .eng-route-index,.eng-step-index{display:grid;width:1.85rem;height:1.85rem;place-items:center;border-radius:50%;background:var(--yellow);font-size:.8rem;font-weight:750;color:#111110}
+  .eng-route p{font-size:.94rem;color:var(--color-muted);margin-top:.34rem}
+  .eng-case{background:var(--color-ink);color:var(--color-paper);padding:clamp(2.65rem,6.2vw,5.6rem) 0}
+  .eng-case-grid{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:clamp(1.6rem,6vw,5.5rem)}
+  .eng-case h2{max-width:17ch}
+  .eng-case h2+div>p{color:#ddd9cc;margin:1rem 0 1.3rem;max-width:47ch}
+  .eng-metrics>div{padding:.75rem 0;border-top:1px solid #514f46}
+  .eng-metrics dt{font-family:var(--font-display),sans-serif;color:var(--yellow);font-weight:700;font-size:clamp(2.45rem,5vw,4.45rem);line-height:1}
+  .eng-metrics dd{color:#eeeadd;margin:.38rem 0 0}
+  .eng-note{font-size:.84rem;color:#c0bbab;margin:.5rem 0 0}
+  .eng-second{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:1.2rem;padding-block:clamp(1.7rem,4vw,3rem)}
+  .eng-second h2{max-width:none;font-size:clamp(1.75rem,3vw,2.8rem)}
+  .eng-second p{margin-top:.62rem}
+  .eng-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2.2vw,1.65rem)}
+  .eng-choices>section{position:relative;isolation:isolate;overflow:hidden;min-width:0;border:1px solid var(--rail);border-radius:.7rem;background:#faf9f5}
+  .eng-format-drawing{display:block;width:100%;height:clamp(9.2rem,11.4vw,11rem);background:linear-gradient(180deg,#efede3 0%,#faf9f5 100%);pointer-events:none}
+  .eng-drawing-grid{stroke:#d9d4c2;stroke-width:.7;opacity:.63}
+  .eng-drawing-paper{fill:#fffefa;stroke:#8b8676;stroke-width:1.15}
+  .eng-drawing-top{fill:#e9e5d7}
+  .eng-drawing-rule{stroke:#817c6c;stroke-width:1.25;stroke-linecap:round}
+  .eng-drawing-dot{fill:#9d9787}
+  .eng-drawing-art{fill:#e9e5d7;stroke:#b0aa97;stroke-width:1}
+  .eng-drawing-tech{stroke:#827d6a;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  .eng-drawing-yellow-line{stroke:#9c6800;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .eng-drawing-marker,.eng-drawing-button{fill:#ffd43b;stroke:#a97506;stroke-width:1}
+  .eng-drawing-title,.eng-drawing-label,.eng-drawing-button-label{fill:#252420;font-family:var(--font-sans),sans-serif;font-weight:650}
+  .eng-drawing-title{font-size:14px;font-weight:750}
+  .eng-drawing-label{font-size:12px}
+  .eng-drawing-button-label{font-size:11.5px;font-weight:750}
+  .eng-drawing-old{fill:#e7e3d8;stroke:#a09a89;stroke-width:1;stroke-dasharray:3 2}
+  .eng-drawing-old-line{stroke:#a29d8d;stroke-width:1.3;stroke-linecap:round}
+  .eng-format-copy{padding:.75rem 1.15rem 1.25rem}
+  .eng-choices p+p{border-top:1px solid var(--rail);padding-top:.6rem;margin-top:.65rem}
+  .eng-brief{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;margin-top:1rem}
+  .eng-brief .btn{flex:none}
+  .eng-formats,.eng-process,.eng-faq{border-top:1px solid var(--rail)}
+  .eng-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .eng-steps li{border-top:1px solid var(--rail);padding-top:.85rem}
+  .eng-step-index{margin-bottom:.65rem}
+  .eng-faq-list{max-width:58rem}
+  .eng-faq-list details{border-top:1px solid var(--rail)}
+  .eng-faq-list details:last-child{border-bottom:1px solid var(--rail)}
+  .eng-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;min-height:54px;padding:.7rem .18rem;font-weight:700;cursor:pointer}
+  .eng-faq-list summary::-webkit-details-marker{display:none}
+  .eng-faq-list summary>span::after{content:"+";display:block;font-weight:700;font-size:1.25rem}
+  .eng-faq-list details[open] summary>span::after{content:"−"}
+  .eng-faq-panel{overflow:clip}
+  .eng-faq-list details p{max-width:60ch;padding-bottom:1rem;color:var(--color-muted)}
+  .eng-faq-list details[data-closing] summary>span::after{content:"+"}
+  @media(max-width:900px){.eng-intro,.eng-case-grid{grid-template-columns:1fr}.eng-showcase{width:min(100%,36rem)}.eng h1{max-width:18ch}.eng-case-grid{gap:1.7rem}}
+  @media(max-width:760px){.eng-route ol{grid-template-columns:repeat(2,minmax(0,1fr))}.eng-route li:nth-child(2)::after{display:none}.eng-choices,.eng-steps{grid-template-columns:1fr}.eng-second{grid-template-columns:1fr}.eng-brief{align-items:flex-start;flex-direction:column;gap:.75rem}}
+  @media(max-width:560px){.eng-blocks,.eng-route ol{grid-template-columns:1fr}.eng-route li{grid-template-columns:1.85rem minmax(0,1fr);grid-template-rows:auto}.eng-route li:not(:last-child)::after{display:block;left:.925rem;top:2.15rem;width:1px;height:calc(100% - 1.35rem)}.eng-intro{gap:1.5rem}}
+</style>
+
+<script is:inline>
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const list = document.querySelector("[data-eng-faq]");
+    if (!list) return;
+    list.querySelectorAll("details").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const panel = details.querySelector(".eng-faq-panel");
+      if (!summary || !panel || typeof panel.animate !== "function") return;
+      let animation;
+      let desired = details.open;
+      const settle = () => {
+        if (animation) animation.cancel();
+        animation = undefined;
+        details.open = desired;
+        delete details.dataset.closing;
+      };
+      reduce.addEventListener("change", () => { if (reduce.matches && animation) settle(); });
+      summary.addEventListener("click", (event) => {
+        if (reduce.matches) return;
+        event.preventDefault();
+        if (!animation) desired = details.open;
+        const height = details.open ? panel.getBoundingClientRect().height : 0;
+        const opacity = details.open ? getComputedStyle(panel).opacity : "0";
+        if (animation) animation.cancel();
+        desired = !desired;
+        details.open = true;
+        if (desired) delete details.dataset.closing;
+        else details.dataset.closing = "";
+        const end = desired ? panel.scrollHeight : 0;
+        const current = panel.animate(
+          [{height: height + "px", opacity}, {height: end + "px", opacity: desired ? 1 : 0}],
+          {duration: desired ? 330 : 270, easing: getComputedStyle(document.documentElement).getPropertyValue("--ease-out").trim() || "ease-out", fill: "both"},
+        );
+        animation = current;
+        current.onfinish = () => { if (animation === current) settle(); };
+      });
+    });
+  })();
+</script>

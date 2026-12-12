@@ -14,7 +14,9 @@ const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 await mkdir(join(dir, "posters"), { recursive: true });
 await mkdir(join(dir, "headers"), { recursive: true });
 
+const only = new Set(process.argv.slice(2));
 for (const [id, e] of Object.entries(manifest)) {
+  if (only.size && !only.has(id)) continue;
   const scale = e.device === "mobile" ? 2 : 1; // телефон снят с DPR 2
   const vh = e.device === "mobile" ? 844 : 900;
   const file = join(dir, `${id}.jpg`);

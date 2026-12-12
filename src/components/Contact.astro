@@ -10,7 +10,7 @@ const whatsapp = contact("whatsapp");
 const max = contact("max");
 ---
 
-<section aria-labelledby="contact-title" id="contact" class="on-dark relative isolate overflow-clip bg-ink text-paper">
+<section aria-labelledby="contact-title" id="contact" class="end-split on-dark relative isolate overflow-clip bg-ink text-paper">
   <div class="container-page grid gap-14 py-20 sm:py-28 lg:grid-cols-12 lg:gap-10">
     <div class="lg:col-span-7">
       {/* Тень цвета фона на нём не видна, а от точек света буквы отделяет. */}
@@ -28,56 +28,80 @@ const max = contact("max");
     </div>
 
     <div class="lg:col-span-5 lg:pt-14" data-fade>
-      <div class="rounded-2xl border border-line-dark bg-ink-2 p-6 sm:p-8">
-        <p class="text-sm text-muted-dark">Телефон и WhatsApp</p>
-        {/* На самых узких экранах кнопка уходит под номер, а не распирает блок. */}
-        <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <a
-            href={phone.href}
-            class="group inline-block font-display text-[2.75rem] leading-tight font-bold whitespace-nowrap text-paper sm:text-[3.25rem] lg:text-5xl xl:text-[3.25rem]"
-          >
-            <span class="link-line link-line-dark phone-number">{phone.display}</span>
-          </a>
-          {/* На компьютере tel: никуда не звонит — номер удобнее скопировать. */}
-          <button
-            type="button"
-            class="copy-btn size-11 shrink-0 place-items-center rounded-full border border-line-dark text-muted-dark transition-colors duration-300 hover:border-paper hover:text-paper"
-            aria-label="Скопировать номер"
-            title="Скопировать номер"
-            data-copy={phone.e164}
-          >
-            <svg viewBox="0 0 24 24" class="copy-idle size-[1.125rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="12" height="12" rx="2.5"></rect>
-              <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"></path>
-            </svg>
-            <svg viewBox="0 0 24 24" class="copy-done size-[1.125rem] text-accent" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-          </button>
-          <p class="sr-only" role="status" data-copy-status></p>
-        </div>
-        <div class="mt-8 grid gap-3 sm:grid-cols-2">
-          <a href={telegram.href} target="_blank" rel="noopener noreferrer" class="btn btn-accent w-full" title={telegram.title}>
-            <Icon name="telegram" class="size-5" />
-            {telegram.handle}
-            <span class="sr-only">- Telegram (откроется в новой вкладке)</span>
-          </a>
-          <a href={max.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark w-full" title={max.title}>
-            <Image src={maxIcon} alt="" width={20} height={20} densities={[2, 3]} class="size-5 rounded-[5px]" />
-            MAX
-            <span class="sr-only">(откроется в новой вкладке)</span>
-          </a>
-          <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark w-full" title={whatsapp.title}>
-            <Icon name="whatsapp" class="size-5" />
-            WhatsApp
-            <span class="sr-only">(откроется в новой вкладке)</span>
-          </a>
-          <a href={phone.href} class="btn btn-ghost-dark w-full">
-            <Icon name="phone" class="size-4" />
-            Позвонить
-          </a>
+      <div data-tilt="12">
+        <div class="rounded-2xl border border-line-dark bg-ink-2 p-6 sm:p-8" data-tilt-target data-depth="18">
+          <p class="text-sm text-muted-dark">Телефон и WhatsApp</p>
+          {/* На самых узких экранах кнопка уходит под номер, а не распирает блок. */}
+          <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <a
+              href={phone.href}
+              class="group inline-block font-display text-[2.75rem] leading-tight font-bold whitespace-nowrap text-paper sm:text-[3.25rem] lg:text-5xl xl:text-[3.25rem]"
+            >
+              <span class="link-line link-line-dark phone-number">{phone.display}</span>
+            </a>
+            {/* На компьютере tel: никуда не звонит — номер удобнее скопировать. */}
+            <button
+              type="button"
+              class="copy-btn size-11 shrink-0 place-items-center rounded-full border border-line-dark text-muted-dark transition-colors duration-300 hover:border-paper hover:text-paper"
+              aria-label="Скопировать номер"
+              title="Скопировать номер"
+              data-copy={phone.e164}
+            >
+              <svg viewBox="0 0 24 24" class="copy-idle size-[1.125rem]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2.5"></rect>
+                <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"></path>
+              </svg>
+              <svg viewBox="0 0 24 24" class="copy-done size-[1.125rem] text-accent" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </button>
+            <p class="sr-only" role="status" data-copy-status></p>
+          </div>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <a href={telegram.href} target="_blank" rel="noopener noreferrer" class="btn btn-accent w-full" title={telegram.title}>
+              <Icon name="telegram" class="size-5" />
+              {telegram.handle}
+              <span class="sr-only">- Telegram (откроется в новой вкладке)</span>
+            </a>
+            <a href={max.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark w-full" title={max.title}>
+              <Image src={maxIcon} alt="" width={20} height={20} densities={[2, 3]} class="size-5 rounded-[5px]" />
+              MAX
+              <span class="sr-only">(откроется в новой вкладке)</span>
+            </a>
+            <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark w-full" title={whatsapp.title}>
+              <Icon name="whatsapp" class="size-5" />
+              WhatsApp
+              <span class="sr-only">(откроется в новой вкладке)</span>
+            </a>
+            <a href={phone.href} class="btn btn-ghost-dark w-full">
+              <Icon name="phone" class="size-4" />
+              Позвонить
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .end-split {
+    /* У героя диагональ вверх вправо, здесь тот же угол вниз вправо. */
+    --end-edge: calc(100vw * .044);
+    clip-path: polygon(0 0, 100% var(--end-edge), 100% 100%, 0 100%);
+  }
+  .end-split > .container-page {
+    padding-top: calc(clamp(4rem, 8vw, 7rem) + var(--end-edge) / 2);
+  }
+  /* Нерезкая печатная кромка отзывается на растр в первом экране. */
+  .end-split::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--end-edge) + 2.8rem);
+    background-image: radial-gradient(circle, rgb(255 210 26 / .25) .85px, transparent 1.1px);
+    background-size: 7px 7px;
+    mask-image: radial-gradient(ellipse at 12% 0, black, transparent 65%);
+    pointer-events: none;
+  }
+</style>
