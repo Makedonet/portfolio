@@ -13,7 +13,7 @@
 - **Canvas и WebAudio**: точки полутонового портрета и звуки нажатий — без библиотек и звуковых файлов
 - **Шрифты**: Sofia Sans Extra Condensed (заголовки и крупные цифры) и Sofia Sans (текст) лежат в `src/assets/fonts`, обрезаны под сайт скриптом `tools/fonts.py`; ни одного запроса к Google или CDN
 - **View Transitions** между страницами: окно из превью перетекает в окно на странице кейса — на CSS и десятке строк в `<head>`, без библиотек
-- **Vercel**: статический хостинг, выкладка из `main` сама
+- **Beget**: статический хостинг для medvweb.ru
 
 ## Что внутри
 
@@ -146,4 +146,4 @@ npm run check    # проверка типов
 
 ## Выкладка
 
-Каждый пуш в `main` Vercel собирает и выкладывает сам. Адрес для canonical, `og:url` и sitemap берётся из `VERCEL_PROJECT_PRODUCTION_URL`: это свой домен, если он подключён, иначе `*.vercel.app`. Задать адрес вручную можно переменной `SITE_URL`.
+Рабочий домен [medvweb.ru](https://medvweb.ru/) размещён на Beget. Для сборки под него: `SITE_URL=https://medvweb.ru npm run build`. Готовые файлы из `dist/` публикуются на Beget отдельно от пуша в GitHub. Для сборок Vercel без `SITE_URL` используется `VERCEL_PROJECT_PRODUCTION_URL`.

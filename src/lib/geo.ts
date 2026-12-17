@@ -63,6 +63,9 @@ export function workMarkdown(base: URL, work: Work) {
   return page(base, caseUrl(work.id), work.title, work.kind, [
     `## Статус\n\n${line(work.status.label)}${work.now ? `\n\n${line(work.now)}` : ""}`,
     `## Задача\n\n${line(work.task)}`,
+    ...(work.result ? [
+      `## Результат\n\n${work.result.figures.map((figure) => `- **${line(figure.value)}** ${line(figure.label)}`).join("\n")}\n\n${line(work.result.text)}`,
+    ] : []),
     `## Что сделано\n\n${work.done.map((fact) => `- ${line(fact)}`).join("\n")}`,
     `## Технологии\n\n${work.stack.map(line).join(", ")}`,
   ]);
