@@ -7,6 +7,7 @@ import Icon from "../../../components/Icon.astro";
 import MetricValue from "../../../components/MetricValue.astro";
 import LiveWindow from "../../../components/LiveWindow.astro";
 import { works } from "../../../data/works";
+import { mcResults, mcProfit, mcResultNote } from "../../../data/mc-results";
 import { engineering as e } from "../../../data/engineering";
 import { site } from "../../../data/site";
 const words = e.title.split(" ");
@@ -76,10 +77,10 @@ const phone = mc.screens.mobile;
           </div>
           <div>
             <dl class="eng-metrics" data-stagger>
-              <div><dt><MetricValue value="20+" /></dt><dd>целевых заявок через сайт после запуска Яндекс Директа</dd></div>
-              <div><dt><MetricValue value="300+ млн ₽" /></dt><dd>оценка потенциальной прибыли по этим заявкам</dd></div>
+              <div><dt><MetricValue value={String(mcResults.leads)} /></dt><dd>целевые заявки через сайт после запуска Яндекс Директа</dd></div>
+              <div><dt><MetricValue value={mcProfit} /></dt><dd>оценка потенциальной прибыли по этим заявкам</dd></div>
             </dl>
-            <p class="eng-note" data-fade>Оценка на ноябрь 2026 года, не полученная прибыль и не выручка.</p>
+            <p class="eng-note" data-fade>{mcResultNote}</p>
           </div>
         </div>
       </section>

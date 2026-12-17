@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { markdownResponse } from "../../../lib/geo";
 import { engineering as e } from "../../../data/engineering";
+import { mcResults, mcResultNote } from "../../../data/mc-results";
 
 export const GET: APIRoute = ({ site }) => markdownResponse([
   `# ${e.title}`,
@@ -10,7 +11,7 @@ export const GET: APIRoute = ({ site }) => markdownResponse([
   "## От задачи на объекте до заявки",
   ...e.route.map((step, index) => `${index + 1}. **${step.title}.** ${step.copy}`),
   "## Кейс MC Project",
-  "Более 20 целевых заявок после запуска Яндекс Директа. 300+ млн ₽ — оценка потенциальной прибыли по этим заявкам на ноябрь 2026 года, не фактическая прибыль или выручка.",
+  `${mcResults.leads} целевые заявки после запуска Яндекс Директа. ${mcResultNote}`,
   `[Читать кейс MC Project](${new URL("/works/mc-project/", site)})`,
   `[Редизайн «Технологии инъектирования»](${new URL("/works/ti-redesign/", site)}) — 15 адаптивных HTML/CSS-шаблонов на основе 57 страниц существующего сайта; внедрение в WordPress не входило в этот этап.`,
   "## Форматы сайта и стоимость",

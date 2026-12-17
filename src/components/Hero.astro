@@ -2,6 +2,7 @@
 import Badge from "./Badge.astro";
 import Icon from "./Icon.astro";
 import { phone } from "../data/site";
+import { mcResults, mcProfit } from "../data/mc-results";
 import { typo } from "../lib/typo";
 
 // Почему стоит выбрать меня. Каждый пункт подтверждают работы из works.ts.
@@ -64,11 +65,11 @@ const subtitle = ["для", "сложных", "услуг"];
         </span>
       </h1>
       <p class="hero-position-deck"><strong>Строительство, инженерия и B2B.</strong> Разбираюсь в вашей услуге, объясняю её клиентам и настраиваю приём заявок.</p>
-      {/* Цифры из кейса mc-project в works.ts. */}
+      {/* Показатели общие с кейсом MC Project. */}
       <div class="hero-proof max-w-[42rem]" data-tilt="8" data-hero-result>
         <a
           href="/works/mc-project/"
-          aria-label="Кейс MC-Bauchemie: 20+ целевых заявок после запуска Яндекс Директа. 300+ млн рублей — оценка потенциальной прибыли по этим заявкам"
+          aria-label={`Кейс MC-Bauchemie: ${mcResults.leads} целевые заявки после запуска Яндекс Директа. Свыше ${mcResults.potentialProfitMln} млн рублей потенциальной прибыли по этим заявкам`}
           class="group hero-case-link relative block px-4 py-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:px-5"
           data-tilt-target
           data-depth="10"
@@ -81,11 +82,11 @@ const subtitle = ["для", "сложных", "услуг"];
           </div>
           <div class="hero-position-metrics mt-1 grid grid-cols-[0.85fr_1.15fr] gap-3 sm:grid-cols-2 sm:gap-5">
             <div class="min-w-0">
-              <span class="block font-display text-[2rem] leading-none font-bold text-ink sm:text-[2.625rem]">20+</span>
-              <span class="mt-1 block text-sm leading-tight text-muted">целевых заявок после запуска Яндекс Директа</span>
+              <span class="block font-display text-[2rem] leading-none font-bold text-ink sm:text-[2.625rem]">{mcResults.leads}</span>
+              <span class="mt-1 block text-sm leading-tight text-muted">целевые заявки после запуска Яндекс Директа</span>
             </div>
             <div class="min-w-0 border-l border-line pl-3 sm:pl-5">
-              <span class="block font-display text-[2rem] leading-none font-bold whitespace-nowrap text-ink sm:text-[2.625rem]">300+ млн ₽</span>
+              <span class="block font-display text-[2rem] leading-none font-bold whitespace-nowrap text-ink sm:text-[2.625rem]">{mcProfit}</span>
               <span class="mt-1 block text-sm leading-tight text-muted">оценка потенциальной прибыли по этим заявкам</span>
             </div>
           </div>
